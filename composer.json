@@ -31,7 +31,7 @@
         "ibexa/core": "^4.0",
         "symfony/swiftmailer-bundle": "^3.4",
         "twig/twig": "^3.0",
-        "google/recaptcha": "^1.2",
+        "google/recaptcha": "^1.2 || ^2.0",
         "doctrine/doctrine-migrations-bundle": "^3.0",
         "symfony/mailer": "^5.1",
         "phpoffice/phpspreadsheet": ">=1.14",

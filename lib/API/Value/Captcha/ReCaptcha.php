@@ -8,6 +8,8 @@ use Netgen\InformationCollection\API\Service\CaptchaValue;
 use ReCaptcha\ReCaptcha as BaseReCaptcha;
 use Symfony\Component\HttpFoundation\Request;
 
+use function is_string;
+
 class ReCaptcha implements CaptchaValue
 {
     protected BaseReCaptcha $reCaptcha;
@@ -20,9 +22,10 @@ class ReCaptcha implements CaptchaValue
     public function isValid(Request $request): bool
     {
         $clientIp = $request->getClientIp() === '::1' ? 'localhost' : $request->getClientIp();
+        $captchaResponse = $request->request->get('g-recaptcha-response');
 
         $response = $this->reCaptcha->verify(
-            $request->request->get('g-recaptcha-response'),
+            is_string($captchaResponse) ? $captchaResponse : '',
             $clientIp
         );
 
